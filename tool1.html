@@ -221,7 +221,8 @@ function setEquipType(type){
   document.getElementById('warn-box').style.display='none';
 }
 
-function canDrop(lvl){return lvl>=6&&(lvl%2===0);}
+// Gagal pada level +3 s/d +13 tidak menurunkan level
+function canDrop(lvl){return lvl>=6&&(lvl%2===0)&&!(lvl>=3&&lvl<=13);}
 function canDestroy(lvl){return lvl>=4&&DATA[lvl].dr>0;}
 
 const fromSel=document.getElementById('from-sel');
@@ -258,12 +259,12 @@ function simulate(from,to,jelly){
       const wouldDestroy=canDestroy(lvl)&&dRoll<d.dr;
       if(wouldDestroy&&!jellyActive){event='destroy';lvl=from;afterLvl=lvl;}
       else if(wouldDestroy&&jellyActive){
-        if(canDrop(lvl)){lvl=Math.max(from,lvl-1);event='protect-drop';}
+        if(canDrop(lvl)){lvl=lvl-1;event='protect-drop';}
         else{event='protect';}
         afterLvl=lvl;
       }else{
-        if(canDrop(lvl)){lvl=Math.max(from,lvl-1);event='drop';}
-        else{event='fail';}
+        if(canDrop(lvl)){lvl=lvl-1;event='drop';}
+        else{event=jelly?'protect':'fail';}
         afterLvl=lvl;
       }
     }
@@ -340,7 +341,7 @@ function switchRun(idx){
 function renderLog(idx){
   const run=allRuns[idx];const log=run.log;
   document.getElementById('log-run-label').textContent=allRuns.length>1?'(Run '+(idx+1)+' \u2014 '+fmt(run.attempts)+' attempts, '+fmt(run.totalGold)+' gold)':'('+fmt(run.attempts)+' total attempts)';
-  const evLabel={'success':'\u2713 SUCCESS','fail':'\u2717 Failed','drop':'\u2193 Drop','destroy':'\u2620 Destroyed','protect':'\uD83D\uDEE1 Protected','protect-drop':'\uD83D\uDEE1\u2193 Protected+Drop'};
+  const evLabel={'success':'\u2713 SUCCESS','fail':'\u2717','drop':'\u2193 Drop','destroy':'\u2620 Destroyed','protect':'\uD83D\uDEE1 Protected','protect-drop':'\uD83D\uDEE1\u2193 Protected+Drop'};
   const evClass={'success':'ev-success','fail':'ev-fail','drop':'ev-drop','destroy':'ev-destroy','protect':'ev-protect','protect-drop':'ev-protect'};
   const evBadge={'success':'b-ok','fail':'b-fail','drop':'b-drop','destroy':'b-dest','protect':'b-prot','protect-drop':'b-prot'};
   const from=parseInt(fromSel.value);
