@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dreamy Dragon Jade Enhancement</title>
-<meta name="claude:search" content="Simulator enhance untuk Transcendence Dreamy Dragon Jade dari +0 sampai +15. Pemain menekan tombol enhance atau auto enhance ke target dan melihat peluang, gold, Ritual of Dreams dan Transcendent Reflux Stone yang terpakai. Tampilan gelap bernuansa giok hijau dengan aksen ungu dan emas, mirip tabel enhance game MMORPG.">
+<meta name="claude:search" content="Enhancement simulator for the Transcendence Dreamy Dragon Jade from +0 to +15. Press enhance or auto enhance to a target and track the odds, gold, Ritual of Dreams and Transcendent Reflux Stones spent. Dark jade-green look with purple and gold accents, like an MMORPG enhancement table.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Marcellus&display=swap">
 <style>
 /* Layout: one centered column, jade disc hero on top, controls, resource totals, then the rate table and log */
@@ -54,7 +54,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--dream);outline
 <div class="head">
   <div class="label">Transcendence</div>
   <h1>Dreamy <span>Dragon Jade</span> Enhancement</h1>
-  <p class="sub">Simulasi enhance dari +0 sampai +15. Rate dan material mengikuti tabel resmi di bagian bawah halaman.</p>
+  <p class="sub">Enhancement simulator from +0 to +15. Rates and materials follow the official table at the bottom of the page.</p>
 </div>
 </header>
 
@@ -78,10 +78,10 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--dream);outline
 </style>
 <img class="jade" id="jade" src="assets/jade2.png" width="70" height="70" alt="Dreamy Dragon Jade">
 <div>
-  <div class="label">Level sekarang</div>
+  <div class="label">Current level</div>
   <div class="lvl" id="lvl">+0</div>
   <div class="facts">
-    <div class="fact"><div class="label" id="nextLabel">Ke +1</div><div class="v rate" id="fRate">100%</div></div>
+    <div class="fact"><div class="label" id="nextLabel">To +1</div><div class="v rate" id="fRate">100%</div></div>
     <div class="fact"><div class="label">Gold</div><div class="v gd" id="fGold">1,000</div></div>
     <div class="fact"><div class="label">Ritual of Dreams</div><div class="v rd" id="fRd">600</div></div>
     <div class="fact"><div class="label">Transcendent Reflux Stone</div><div class="v" id="fSt">-</div></div>
@@ -110,15 +110,15 @@ select{background:var(--surface2);color:var(--fg);border:1px solid var(--line);b
 .flash.no{background:rgba(240,117,117,.1);border-color:rgba(240,117,117,.35);color:var(--bad)}
 .flash.idle{color:var(--muted);background:transparent;border-color:var(--line)}
 </style>
-<div class="flash idle" id="flash" role="status" aria-live="polite">Siap enhance.</div>
-<button class="btn main" id="btnEnhance">Enhance ke +1</button>
+<div class="flash idle" id="flash" role="status" aria-live="polite">Ready to enhance.</div>
+<button class="btn main" id="btnEnhance">Enhance to +1</button>
 <div class="row">
   <div class="field">
-    <label class="label" for="selStart">Mulai dari</label>
+    <label class="label" for="selStart">Start from</label>
     <select id="selStart"></select>
   </div>
   <div class="field">
-    <label class="label" for="selTarget">Target auto enhance</label>
+    <label class="label" for="selTarget">Auto enhance target</label>
     <select id="selTarget"></select>
   </div>
 </div>
@@ -139,10 +139,10 @@ select{background:var(--surface2);color:var(--fg);border:1px solid var(--line);b
 .tile.st .n{color:var(--jade)}
 @media (min-width:640px){#totals{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
-<div class="tile gd"><div class="label">Gold terpakai</div><div class="n" id="tGold">0</div></div>
+<div class="tile gd"><div class="label">Gold spent</div><div class="n" id="tGold">0</div></div>
 <div class="tile rd"><div class="label">Ritual of Dreams</div><div class="n" id="tRd">0</div></div>
 <div class="tile st"><div class="label">Reflux Stone</div><div class="n" id="tSt">0</div></div>
-<div class="tile"><div class="label">Percobaan</div><div class="n" id="tTry">0</div><div class="label" style="margin-top:.25rem;text-transform:none;letter-spacing:0"><span id="tOk">0</span> berhasil, <span id="tFail">0</span> gagal</div></div>
+<div class="tile"><div class="label">Attempts</div><div class="n" id="tTry">0</div><div class="label" style="margin-top:.25rem;text-transform:none;letter-spacing:0"><span id="tOk">0</span> succeeded, <span id="tFail">0</span> failed</div></div>
 </section>
 
 <section id="tableSec">
@@ -157,14 +157,14 @@ tbody tr.done td:first-child::after{content:" \2713";color:var(--jade)}
 tbody tr.next td{background:rgba(61,220,151,.14);color:var(--fg);font-weight:700}
 .note{color:var(--muted);font-size:.85rem;margin:0}
 </style>
-<h2>Tabel enhance</h2>
+<h2>Enhancement table</h2>
 <div class="scroll">
 <table>
   <thead><tr><th>Level</th><th>Rate</th><th>Gold</th><th>Ritual of Dreams</th><th>Reflux Stone</th></tr></thead>
   <tbody id="tbody"></tbody>
 </table>
 </div>
-<p class="note">Level di tabel adalah level tujuan, jadi +5 ke +6 memakai baris 6. Reflux Stone dibutuhkan mulai +6. Tabel tidak menyebut penurunan level, jadi saat gagal level tetap dan material tetap terpakai.</p>
+<p class="note">The level in the table is the target level, so +5 to +6 uses row 6. Reflux Stones are required from +6. The table does not mention level loss, so on failure the level stays and the materials are still consumed.</p>
 </section>
 
 <section id="logSec">
@@ -176,16 +176,16 @@ tbody tr.next td{background:rgba(61,220,151,.14);color:var(--fg);font-weight:700
 #log li.ok b{color:var(--jade)}
 #log li.no b{color:var(--bad)}
 #log li span{color:var(--muted)}
-#log:empty::after{content:"Belum ada percobaan.";display:block;padding:1rem;color:var(--muted);text-align:center}
+#log:empty::after{content:"No attempts yet.";display:block;padding:1rem;color:var(--muted);text-align:center}
 </style>
-<div class="loghead"><span class="label">Riwayat</span><span class="label" id="logCount">0</span></div>
+<div class="loghead"><span class="label">History</span><span class="label" id="logCount">0</span></div>
 <ul id="log"></ul>
 </section>
 
 </main>
 
 <script>
-// Rate dan material per level tujuan, sesuai tabel. Gold selalu 1,000.
+// Rate and materials per target level, as in the table. Gold is always 1,000.
 const GOLD = 1000, MAX = 15;
 const TABLE = [null,
   {r:100,rd:600,st:0},{r:100,rd:800,st:0},{r:100,rd:800,st:0},{r:100,rd:1000,st:0},{r:100,rd:1000,st:0},
@@ -224,7 +224,7 @@ function updatePreview() {
     const t = TABLE[L], n = 100 / t.r;
     tries += n; g += n * GOLD; rd += n * t.rd; st += n * t.st;
   }
-  $('preview').innerHTML = `Perkiraan rata-rata ke +${target}: <b>~${fmt(tries)}</b> percobaan, <b>~${fmt(g)}</b> gold, <b>~${fmt(rd)}</b> Ritual of Dreams, <b>~${fmt(st)}</b> Reflux Stone.`;
+  $('preview').innerHTML = `Average estimate to +${target}: <b>~${fmt(tries)}</b> attempts, <b>~${fmt(g)}</b> gold, <b>~${fmt(rd)}</b> Ritual of Dreams, <b>~${fmt(st)}</b> Reflux Stones.`;
 }
 
 function render() {
@@ -233,20 +233,20 @@ function render() {
   $('jade').style.setProperty('--glow', (6 + L * 3) + 'px');
   if (!maxed) {
     const t = TABLE[next];
-    $('nextLabel').textContent = 'Ke +' + next;
+    $('nextLabel').textContent = 'To +' + next;
     $('fRate').textContent = t.r + '%';
     $('fGold').textContent = fmt(GOLD);
     $('fRd').textContent = fmt(t.rd);
     $('fSt').textContent = t.st || '-';
-    $('btnEnhance').textContent = 'Enhance ke +' + next;
+    $('btnEnhance').textContent = 'Enhance to +' + next;
   } else {
-    $('nextLabel').textContent = 'Maksimum';
+    $('nextLabel').textContent = 'Maximum';
     ['fRate','fGold','fRd','fSt'].forEach(i => $(i).textContent = '-');
-    $('btnEnhance').textContent = 'Level maksimum +15';
+    $('btnEnhance').textContent = 'Max level +15';
   }
   $('btnEnhance').disabled = maxed || S.running;
   $('btnAuto').disabled = maxed && !S.running;
-  $('btnAuto').textContent = S.running ? 'Berhenti' : 'Auto enhance';
+  $('btnAuto').textContent = S.running ? 'Stop' : 'Auto enhance';
   $('btnAuto').classList.toggle('stop', S.running);
   $('selStart').disabled = S.running;
   $('selTarget').disabled = S.running;
@@ -269,7 +269,7 @@ function anim(cls) { const j = $('jade'); j.classList.remove('pop', 'shake'); vo
 function addLog(ok, from, cost) {
   const li = document.createElement('li');
   li.className = ok ? 'ok' : 'no';
-  li.innerHTML = `<b>${ok ? 'Berhasil' : 'Gagal'} +${from} &rarr; +${from + 1}</b><span>${fmt(cost.rd)} RoD${cost.st ? ', ' + cost.st + ' Stone' : ''}</span>`;
+  li.innerHTML = `<b>${ok ? 'Success' : 'Failed'} +${from} &rarr; +${from + 1}</b><span>${fmt(cost.rd)} RoD${cost.st ? ', ' + cost.st + ' Stone' : ''}</span>`;
   const log = $('log');
   log.insertBefore(li, log.firstChild);
   while (log.children.length > 100) log.removeChild(log.lastChild);
@@ -283,8 +283,8 @@ function attempt(silent) {
   if (ok) { S.level++; S.ok++; } else { S.fail++; }
   addLog(ok, from, t);
   if (!silent) {
-    if (ok) { anim('pop'); flash('ok', `Berhasil! +${from} menjadi +${S.level}`); }
-    else { anim('shake'); flash('no', `Gagal di +${from}. Level tetap, material terpakai.`); }
+    if (ok) { anim('pop'); flash('ok', `Success! +${from} became +${S.level}`); }
+    else { anim('shake'); flash('no', `Failed at +${from}. Level unchanged, materials consumed.`); }
   }
   return ok;
 }
@@ -295,12 +295,12 @@ function startAuto() {
   const target = parseInt($('selTarget').value);
   if (!target || target <= S.level) return;
   S.running = true;
-  flash('idle', `Auto enhance berjalan ke +${target}...`);
+  flash('idle', `Auto enhancing to +${target}...`);
   S.timer = setInterval(() => {
     attempt(true);
     if (S.level >= target) {
       stopAuto();
-      flash('ok', `Target +${target} tercapai setelah ${fmt(S.tries)} percobaan.`);
+      flash('ok', `Target +${target} reached after ${fmt(S.tries)} attempts.`);
       anim('pop');
       buildTargets();
     }
@@ -311,7 +311,7 @@ function startAuto() {
 
 $('btnEnhance').addEventListener('click', () => { attempt(false); buildTargets(); render(); });
 $('btnAuto').addEventListener('click', () => {
-  if (S.running) { stopAuto(); flash('idle', `Auto enhance dihentikan di +${S.level}.`); buildTargets(); render(); }
+  if (S.running) { stopAuto(); flash('idle', `Auto enhance stopped at +${S.level}.`); buildTargets(); render(); }
   else startAuto();
 });
 $('selTarget').addEventListener('change', updatePreview);
@@ -323,7 +323,7 @@ function resetAll() {
   Object.assign(S, {level:S.start,tries:0,ok:0,fail:0,gold:0,rd:0,st:0});
   $('log').innerHTML = '';
   $('selStart').value = S.start;
-  flash('idle', 'Siap enhance.');
+  flash('idle', 'Ready to enhance.');
   buildTargets();
   render();
 }
