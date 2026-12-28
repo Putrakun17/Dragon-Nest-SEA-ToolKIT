@@ -20,9 +20,9 @@
   --text-dim: #8B7D60;
   --text-muted: #5A5040;
 }
-
+ 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
 html, body {
   height: 100%;
   overflow: hidden;
@@ -30,7 +30,7 @@ html, body {
   background: var(--bg);
   color: var(--text);
 }
-
+ 
 /* ── TOPBAR ── */
 .topbar {
   height: 56px;
@@ -43,7 +43,7 @@ html, body {
   position: relative;
   z-index: 30;
 }
-
+ 
 /* hamburger */
 .menu-btn {
   width: 38px; height: 38px;
@@ -71,7 +71,7 @@ html, body {
 .menu-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .menu-btn.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .menu-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
+ 
 .topbar-title {
   overflow: hidden;
   min-width: 0;
@@ -95,7 +95,7 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
+ 
 /* ── OVERLAY ── */
 .overlay {
   position: fixed;
@@ -107,7 +107,7 @@ html, body {
   z-index: 35;
 }
 .overlay.show { opacity: 1; pointer-events: auto; }
-
+ 
 /* ── NAV PANEL ── */
 .navpanel {
   position: fixed;
@@ -126,7 +126,7 @@ html, body {
   overflow: hidden;
 }
 .navpanel.show { transform: translateX(0); }
-
+ 
 .nav-head {
   padding: 22px 20px 18px;
   border-bottom: 1px solid var(--border);
@@ -147,7 +147,7 @@ html, body {
   transition: color .2s, border-color .2s, background .2s;
 }
 .nav-close:hover { color: var(--gold-lt); border-color: var(--gold); background: rgba(212,160,23,.08); }
-
+ 
 .nav-list {
   list-style: none;
   padding: 12px 10px;
@@ -158,7 +158,7 @@ html, body {
 }
 .nav-list::-webkit-scrollbar { width: 5px; }
 .nav-list::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
-
+ 
 .nav-item {
   display: flex;
   align-items: center;
@@ -175,7 +175,7 @@ html, body {
   background: rgba(212,160,23,.1);
   border-color: var(--border-hi);
 }
-
+ 
 .nav-icon {
   width: 38px; height: 38px;
   border-radius: 8px;
@@ -187,7 +187,7 @@ html, body {
   transition: border-color .2s, background .2s;
 }
 .nav-item.active .nav-icon { border-color: var(--gold); background: rgba(212,160,23,.12); }
-
+ 
 .nav-name {
   font-family: 'Cinzel', serif;
   font-size: 13px;
@@ -206,7 +206,7 @@ html, body {
   text-overflow: ellipsis;
   margin-top: 2px;
 }
-
+ 
 .nav-foot {
   padding: 14px 18px 18px;
   border-top: 1px solid var(--border);
@@ -216,13 +216,13 @@ html, body {
   flex-shrink: 0;
 }
 .nav-foot b { color: var(--text-dim); }
-
+ 
 /* ── CONTENT ── */
 .content-wrap {
   position: relative;
   height: calc(100% - 56px);
 }
-
+ 
 .tool-frame {
   position: absolute;
   inset: 0;
@@ -243,7 +243,7 @@ html, body {
 </style>
 </head>
 <body>
-
+ 
 <div class="topbar">
   <button class="menu-btn" id="menuBtn" onclick="toggleNav()" aria-label="Buka menu" aria-expanded="false" aria-controls="navPanel">
     <span></span><span></span><span></span>
@@ -253,16 +253,16 @@ html, body {
     <span class="topbar-label" id="topbarLabel">Enhancement Calculator</span>
   </div>
 </div>
-
+ 
 <div class="overlay" id="overlay" onclick="closeNav()" aria-hidden="true"></div>
-
+ 
 <nav class="navpanel" id="navPanel" aria-label="Tool navigation" aria-hidden="true">
   <div class="nav-head">
     <button class="nav-close" onclick="closeNav()" aria-label="Tutup menu">&#10005;</button>
     <div class="nav-head-eyebrow">Navigation</div>
     <div class="nav-head-title">Dragon Nest<br>Toolkit</div>
   </div>
-
+ 
   <ul class="nav-list" role="list">
     <li class="nav-item" onclick="selectTool('tool1', this)">
       <div class="nav-icon" aria-hidden="true">⚔️</div>
@@ -300,20 +300,20 @@ html, body {
       </div>
     </li>
   </ul>
-
+ 
   <div class="nav-foot">
     <b>Tips:</b> Klik ☰ kapan saja untuk berpindah simulator. Setiap tool berjalan independen dan menyimpan progresnya sendiri.
   </div>
 </nav>
-
+ 
 <div class="content-wrap">
   <iframe class="tool-frame" id="frame-tool1" src="tool1.html" title="Enhancement Calculator"></iframe>
   <iframe class="tool-frame" id="frame-tool2" src="tool2.html" title="Deep-rooted Variant Jade"></iframe>
   <iframe class="tool-frame" id="frame-tool3" src="tool3.html" title="Jewel Simulator"></iframe>
   <iframe class="tool-frame" id="frame-tool4" src="tool4.html" title="Geraint's Growth Gacha"></iframe>
-  <iframe class="tool-frame" id="frame-tool6" src="tool6.html" title="Transcent Dream Jade"></iframe>
+  <iframe class="tool-frame" id="frame-tool6" src="tool6.html?v=2" title="Transcent Dream Jade"></iframe>
 </div>
-
+ 
 <script>
 const LABELS = {
   tool1: 'Enhancement Calculator',
@@ -322,13 +322,13 @@ const LABELS = {
   tool4: "Geraint's Growth Gacha",
   tool6: 'Transcent Dream Jade'
 };
-
+ 
 const STORAGE_KEY = 'gd_active_tool';
 const menuBtn  = document.getElementById('menuBtn');
 const navPanel = document.getElementById('navPanel');
 const overlay  = document.getElementById('overlay');
 const label    = document.getElementById('topbarLabel');
-
+ 
 function openNav() {
   navPanel.classList.add('show');
   overlay.classList.add('show');
@@ -336,7 +336,7 @@ function openNav() {
   menuBtn.setAttribute('aria-expanded', 'true');
   navPanel.setAttribute('aria-hidden', 'false');
 }
-
+ 
 function closeNav() {
   navPanel.classList.remove('show');
   overlay.classList.remove('show');
@@ -344,31 +344,31 @@ function closeNav() {
   menuBtn.setAttribute('aria-expanded', 'false');
   navPanel.setAttribute('aria-hidden', 'true');
 }
-
+ 
 function toggleNav() {
   navPanel.classList.contains('show') ? closeNav() : openNav();
 }
-
+ 
 function selectTool(id, el) {
   document.querySelector('.tool-frame.active')?.classList.remove('active');
   document.getElementById('frame-' + id).classList.add('active');
-
+ 
   document.querySelector('.nav-item.active')?.classList.remove('active');
   el.classList.add('active');
-
+ 
   label.textContent = LABELS[id];
   try { localStorage.setItem(STORAGE_KEY, id); } catch(_) {}
   closeNav();
 }
-
+ 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
-
+ 
 // Restore tool terakhir saat load
 (function restore() {
   let saved = 'tool1';
   try { saved = localStorage.getItem(STORAGE_KEY) || 'tool1'; } catch(_) {}
   if (!LABELS[saved]) saved = 'tool1';
-
+ 
   const frame   = document.getElementById('frame-' + saved);
   const navItem = document.querySelector(`.nav-item:nth-child(${Object.keys(LABELS).indexOf(saved) + 1})`);
   if (frame)   frame.classList.add('active');
@@ -378,3 +378,4 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); 
 </script>
 </body>
 </html>
+ 
